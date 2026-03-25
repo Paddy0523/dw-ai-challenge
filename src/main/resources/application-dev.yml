@@ -1,7 +1,14 @@
-# 开发环境配置 - 覆盖 application.yml 中的值
+# 开发环境配置 - 连接本地 Docker 或远程开发服务器
+# 如需连远程服务器，运行 bash scripts/setup.sh 生成 .env 后用环境变量覆盖
 spring:
   datasource:
-    url: jdbc:mysql://10.69.24.31:3306/dw_demo?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://localhost:3306/dw_demo?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: ${MYSQL_PASSWORD:dev123456}
+  data:
+    redis:
+      host: localhost
+      password: ${REDIS_PASSWORD:dev123456}
 
 logging:
   level:
