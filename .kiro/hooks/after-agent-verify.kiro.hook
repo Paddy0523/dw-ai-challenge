@@ -8,6 +8,6 @@
   },
   "then": {
     "type": "askAgent",
-    "prompt": "本轮对话已结束。请检查是否有 Java 文件被修改（通过 git diff --name-only 查看）。如果有，依次执行：1) mvn compile -q 检查编译；2) 编译通过后 mvn test -q 运行测试。如果编译或测试失败，分析原因并修复。如果没有 Java 文件变更则跳过。"
+    "prompt": "本轮对话已结束。请检查是否有 Java 文件被修改（通过 git diff --name-only 查看）。如果有，使用 getDiagnostics 工具检查这些文件是否有语法、类型或编译错误。如果有错误则修复。如果没有 Java 文件变更则跳过。不要运行 mvn compile 或 mvn test。"
   }
 }
