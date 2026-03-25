@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "AI 完成后验证代码",
+  "description": "AI 一轮对话结束后，如果涉及 Java 文件修改，自动编译并运行测试，确保代码可用。",
+  "version": "1",
+  "when": {
+    "type": "agentStop"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "本轮对话已结束。请检查是否有 Java 文件被修改（通过 git diff --name-only 查看）。如果有，依次执行：1) mvn compile -q 检查编译；2) 编译通过后 mvn test -q 运行测试。如果编译或测试失败，分析原因并修复。如果没有 Java 文件变更则跳过。"
+  }
+}

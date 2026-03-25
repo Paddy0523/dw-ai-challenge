@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "测试完成后分析报告",
+  "description": "mvn test 执行完成后，分析测试结果，如果有失败用例则给出修复建议。",
+  "version": "1",
+  "when": {
+    "type": "postToolUse",
+    "toolTypes": ["shell"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "检查刚才执行的命令，如果是 mvn test 相关命令，请分析输出结果。如果有测试失败，总结失败原因并给出修复建议。如果不是测试命令则跳过。"
+  }
+}
