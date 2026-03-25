@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "编辑后自动跑测试",
+  "description": "AI 编辑 Java 代码后，自动运行 Maven 测试。如果测试失败，AI 会看到报错信息并尝试修复。",
+  "version": "1",
+  "when": {
+    "type": "postToolUse",
+    "toolTypes": [
+      "write"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "刚才编辑了代码文件，如果编辑的是 Java 文件（.java），请运行 mvn test -pl <模块名> -Dtest=<相关测试类> -q 来验证。如果项目使用 Gradle 则用 ./gradlew test。如果测试失败，分析报错原因并立即修复代码。如果编辑的不是 Java 文件则跳过。"
+  }
+}
